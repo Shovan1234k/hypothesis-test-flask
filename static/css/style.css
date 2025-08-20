@@ -1,0 +1,12 @@
+/* static/css/style.css */
+body { font-family: Arial, sans-serif; background:#f6f7fb; color:#222; }
+.container { max-width:680px; margin:30px auto; padding:20px; background:white; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+label { display:block; margin-top:12px; font-weight:600; }
+input, select { width:100%; padding:8px 10px; margin-top:6px; border:1px solid #ddd; border-radius:4px; box-sizing:border-box; }
+button { margin-top:14px; padding:10px 16px; background:#2b8be6; color:white; border:none; border-radius:6px; cursor:pointer; }
+button:hover { opacity:0.95; }
+.result { margin-top:18px; padding:12px; background:#f8fbff; border-left:4px solid #2b8be6; border-radius:4px; }
+.reject { color:#b91c1c; font-weight:700; }
+.accept { color:#166534; font-weight:700; }
+.flashes { list-style:none; padding:0; }
+.flash.danger { color:#b91c1c; }

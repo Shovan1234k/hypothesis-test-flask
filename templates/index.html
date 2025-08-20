@@ -1,0 +1,78 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hypothesis Test App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hypothesis Testing</h1>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flashes">
+          {% for category, msg in messages %}
+            <li class="flash {{ category }}">{{ msg }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" id="testForm">
+        <label>Sample size (n)</label>
+        <input name="n" type="number" min="1" required value="{{ form.n or '' }}"/>
+
+        <label>Sample mean (x̄)</label>
+        <input name="s_x" type="number" step="any" required value="{{ form.s_x or '' }}"/>
+
+        <label>Hypothesized mean (μ₀)</label>
+        <input name="p_u" type="number" step="any" required value="{{ form.p_u or '' }}"/>
+
+        <label>Std deviation (σ or s)</label>
+        <input name="std_value" type="number" step="any" required value="{{ form.std_value or '' }}"/>
+
+        <label>Significance level (α)</label>
+        <input name="ap" type="number" step="any" min="0.0001" max="0.4999" required value="{{ form.ap or '0.05' }}"/>
+
+        <label>Test type</label>
+        <select name="tails">
+          <option value="1" {% if form.tails==1 %}selected{% endif %}>One-tailed (right)</option>
+          <option value="2" {% if form.tails==2 %}selected{% endif %}>Two-tailed</option>
+        </select>
+
+        <label>Std type</label>
+        <select name="is_pop">
+          <option value="true" {% if form.is_pop %}selected{% endif %}>Population std (σ)</option>
+          <option value="false" {% if not form.is_pop %}selected{% endif %}>Sample std (s)</option>
+        </select>
+
+        <button type="submit">Run Test</button>
+      </form>
+
+      {% if result %}
+      <div class="result">
+        <h2>Results</h2>
+        <p><strong>Test used:</strong> {{ result.test }}</p>
+        <p><strong>Test statistic:</strong> {{ "%0.6f"|format(result.statistic) }}</p>
+        <p><strong>Critical value:</strong> {{ "%0.6f"|format(result.critical) }}</p>
+        <p><strong>p-value:</strong> {{ "%0.6f"|format(result.p_value) }}</p>
+        <p><strong>Decision:</strong>
+          {% if result.reject %}
+            <span class="reject">Reject H₀ (Ha is supported)</span>
+          {% else %}
+            <span class="accept">Fail to reject H₀</span>
+          {% endif %}
+        </p>
+
+        <h3>Details</h3>
+        <pre>{{ result.details }}</pre>
+      </div>
+      {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
